@@ -18,7 +18,7 @@ const ProcessCommandsWithLLMInputSchema = z.object({
 export type ProcessCommandsWithLLMInput = z.infer<typeof ProcessCommandsWithLLMInputSchema>;
 
 const ProcessCommandsWithLLMOutputSchema = z.object({
-  action: z.enum(['reload', 'status', 'unknown']).describe('The action to take based on the command.'),
+  action: z.enum(['reload', 'status', 'list', 'unknown']).describe('The action to take based on the command.'),
   modelPath: z.optional(z.string()).describe('The path to the model to reload, if action is reload.'),
   status: z.optional(z.string()).describe('The LLM status, if action is status.'),
 });
@@ -37,11 +37,13 @@ const processCommandsWithLLMPrompt = ai.definePrompt({
   Valid actions are:
   - reload: Reload the LLM with a new model path.  The modelPath field must be set to the path to the new model.
   - status: Get the status of the LLM.
+  - list: List the available models.
   - unknown: The command is not recognized.
 
   Here are some example commands:
   - ":reload /path/to/model.gguf":  This should result in action=reload and modelPath=/path/to/model.gguf
   - ":status": This should result in action=status.
+  - ":list": This should result in action=list.
   - ":help": This should result in action=unknown.
 
   Command: {{{command}}}

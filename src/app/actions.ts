@@ -48,6 +48,9 @@ export async function processCommand(command: string): Promise<CommandResult> {
             : 'No model loaded. Status: stopped');
           messageText = `LLM Status:\n${statusText}`;
           break;
+        case 'list':
+          messageText = 'Available models:\n' + availableModels.map(m => `- ${m.name} (${m.path})`).join('\n');
+          break;
         case 'unknown':
         default:
           ok = false;

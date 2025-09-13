@@ -1,9 +1,9 @@
 import type { LLMStatus } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { Badge } from '@/components/ui/badge';
 import { Cpu, HardDrive, FileText, Power, ServerCrash } from 'lucide-react';
 import { availableModels } from '@/data/models';
+import ModelManager from './model-manager';
 
 interface SidebarContentProps {
   status: LLMStatus | null;
@@ -81,30 +81,14 @@ export default function SidebarContent({ status }: SidebarContentProps) {
           )}
         </CardContent>
       </Card>
-
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-lg">Available Models</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ul className="space-y-3">
-            {availableModels.map((model) => (
-              <li key={model.id} className="text-xs p-2 rounded-md bg-background">
-                <p className="font-semibold truncate">{model.name}</p>
-                <div className="flex justify-between text-muted-foreground mt-1">
-                  <span>{model.size}</span>
-                  <span>{model.ram}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </CardContent>
-      </Card>
       
+      <ModelManager />
+
       <div className="text-xs text-muted-foreground p-2">
         <p className="font-semibold">Commands:</p>
         <p><code className="bg-background p-1 rounded">:status</code> - Check runtime status.</p>
         <p><code className="bg-background p-1 rounded">:reload [path]</code> - Reload a model.</p>
+        <p><code className="bg-background p-1 rounded">:list</code> - List available models.</p>
       </div>
     </div>
   );
